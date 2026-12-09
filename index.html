@@ -4,19 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kola · Registre de réunion et de tontine</title>
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #B4442A, #8E2F1C); color: #fff; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
-  h1 { font-size: 44px; margin: 0; }
-  p { margin: 8px 0 22px; opacity: .92; }
-  a { color: #fff; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; padding: 8px 18px; text-decoration: none; }
-  a:hover { background: rgba(255,255,255,.15); }
-</style>
+<meta name="description" content="Kola tient le cahier de votre réunion, tontine ou njangi : cotisations, tours, prêts, amendes et procès-verbaux. Gratuit, marche sans internet.">
+<meta property="og:title" content="Kola · Registre de réunion et de tontine">
+<meta property="og:description" content="Cotisations, tontine, prêts et amendes de votre réunion, tenus sans cahier.">
+<meta property="og:image" content="https://ngoumtsaromuald.github.io/kola-site/img/presentation.png">
+<link rel="icon" href="img/icone.png">
+<link rel="stylesheet" href="assets.css">
 </head>
 <body>
-  <main>
+  <header class="hero">
+    <img class="icon" src="img/icone.png" alt="">
     <h1>Kola</h1>
-    <p>Le registre de votre réunion, de votre tontine et de votre njangi.<br>Your meeting and njangi register.</p>
-    <a href="confidentialite/">Confidentialité · Privacy</a>
+    <p>Le registre de votre réunion, de votre tontine et de votre njangi, tenu sans cahier.<br><span lang="en">Your meeting and njangi register, without the notebook.</span></p>
+    <a class="btn" href="telecharger/">⬇ Télécharger pour Android</a>
+    <div class="small">Gratuit · Français et English · Marche sans internet</div>
+  </header>
+  <main>
+    <img class="shot" src="img/presentation.png" alt="Kola : écrans de l'accueil, de la séance et du procès-verbal">
+    <section class="card">
+      <h2>Ce que Kola fait pour votre réunion</h2>
+      <ul class="ticks">
+        <li>Les cotisations de chaque séance : qui a versé, qui doit encore.</li>
+        <li>Les tours de tontine et la remise de la cagnotte, par ordre, tirage ou enchère.</li>
+        <li>Les prêts, leurs intérêts et les remboursements.</li>
+        <li>Les amendes des absents et des retardataires.</li>
+        <li>Le procès-verbal en PDF et le compte rendu à partager sur WhatsApp.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Votre registre reste chez vous</h2>
+      <p>Pas de compte, pas de publicité. Le registre reste sur le téléphone du trésorier ou du secrétaire : Kola ne l'envoie nulle part et ne touche jamais à l'argent.</p>
+      <a href="confidentialite/">Lire la politique de confidentialité</a>
+    </section>
   </main>
+  <footer>Une application Harmattan Cameroun · Fait au Cameroun<br><a href="confidentialite/">Confidentialité · Privacy</a></footer>
 </body>
 </html>
