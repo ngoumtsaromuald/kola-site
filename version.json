@@ -4,5 +4,13 @@
   "minimum": 0,
   "url": "https://kola.harmattan.cm/telecharger/",
   "notesFr": "Kola vous prévient des nouvelles versions, vous pouvez nous écrire sur WhatsApp, et un rappel vous aide à garder une copie du registre après chaque séance.",
-  "notesEn": "Kola now tells you about new versions, you can message us on WhatsApp, and a reminder helps you keep a copy of the register after each meeting."
+  "notesEn": "Kola now tells you about new versions, you can message us on WhatsApp, and a reminder helps you keep a copy of the register after each meeting.",
+  "message": {
+    "id": "20261209-173320",
+    "textFr": "Suivez la chaîne WhatsApp de Kola : nouveautés de l'application, conseils pour les trésoriers et réponses à vos questions.",
+    "textEn": "Follow Kola's WhatsApp channel: app news, tips for treasurers and answers to your questions.",
+    "link": "https://whatsapp.com/channel/0029VbAVOtcDZ4LhEvIoNf45",
+    "buttonFr": "Suivre la chaîne",
+    "buttonEn": "Follow the channel"
+  }
 }
