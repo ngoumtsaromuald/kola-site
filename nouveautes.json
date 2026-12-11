@@ -1,5 +1,12 @@
 [
   {
+    "versionName": "1.1.6",
+    "versionCode": 8,
+    "date": "2026-12-11",
+    "notesFr": "Nouveau : Plus › Nouveautés. Retrouvez ce qui a changé à chaque version de Kola, même sans réseau, et la prochaine version dès qu'elle sort.",
+    "notesEn": "New: More › What's new. See what changed in each version of Kola, even offline, and the next version as soon as it is out."
+  },
+  {
     "versionName": "1.1.5",
     "versionCode": 7,
     "date": "2026-12-11",

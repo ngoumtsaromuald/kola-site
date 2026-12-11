@@ -1,10 +1,10 @@
 {
-  "versionCode": 7,
-  "versionName": "1.1.5",
+  "versionCode": 8,
+  "versionName": "1.1.6",
   "minimum": 0,
   "url": "https://kola.harmattan.cm/telecharger/",
-  "notesFr": "Quand on choisit le bénéficiaire, Kola affiche ses amendes impayées et ses prêts en cours, et ce qui lui reste à remettre en main. À la clôture, ces dettes sont retenues sur sa cagnotte (on peut décocher celles à ne pas retenir).",
-  "notesEn": "When the beneficiary is chosen, Kola lists their unpaid fines and outstanding loans, and what is left to hand over. At closing, these debts are kept from their pot (untick any you do not want kept).",
+  "notesFr": "Nouveau : Plus › Nouveautés. Retrouvez ce qui a changé à chaque version de Kola, même sans réseau, et la prochaine version dès qu'elle sort.",
+  "notesEn": "New: More › What's new. See what changed in each version of Kola, even offline, and the next version as soon as it is out.",
   "message": {
     "id": "20261209-173320",
     "textFr": "Suivez la chaîne WhatsApp de Kola : nouveautés de l'application, conseils pour les trésoriers et réponses à vos questions.",
