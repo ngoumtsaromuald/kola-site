@@ -1,10 +1,10 @@
 {
-  "versionCode": 4,
-  "versionName": "1.1.2",
+  "versionCode": 5,
+  "versionName": "1.1.3",
   "minimum": 0,
   "url": "https://ngoumtsaromuald.github.io/kola-site/telecharger/",
-  "notesFr": "Vous pouvez supprimer une caisse créée par erreur (tant qu'elle n'a aucun mouvement). Les enchères de tontine sont expliquées avec un exemple chiffré.",
-  "notesEn": "You can delete a fund created by mistake (as long as it has no movement). Njangi auctions are explained with a worked example.",
+  "notesFr": "Tontine : choisissez qui participe au cycle. Seuls les participants cotisent, bouffent et passent au tirage ; les autres restent membres pour l'épargne, le secours et les prêts. Le logo Kola apparaît en en-tête des PV et relevés.",
+  "notesEn": "Njangi: choose who takes part in the cycle. Only those members pay, take a turn and enter the draw; the others stay members for savings, solidarity and loans. The Kola logo now heads minutes and statements.",
   "message": {
     "id": "20261209-173320",
     "textFr": "Suivez la chaîne WhatsApp de Kola : nouveautés de l'application, conseils pour les trésoriers et réponses à vos questions.",
