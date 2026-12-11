@@ -1,10 +1,10 @@
 {
-  "versionCode": 3,
-  "versionName": "1.1.1",
+  "versionCode": 4,
+  "versionName": "1.1.2",
   "minimum": 0,
   "url": "https://ngoumtsaromuald.github.io/kola-site/telecharger/",
-  "notesFr": "Nouveau logo : les deux moitiés de la noix de kola, le partage et le tour de tontine. Et un message de Kola peut maintenant s'afficher sur l'accueil (nouveautés, chaîne WhatsApp).",
-  "notesEn": "New logo: the two halves of the kola nut, for sharing and the njangi turn. Kola can now also show a short message on the home screen (news, WhatsApp channel).",
+  "notesFr": "Vous pouvez supprimer une caisse créée par erreur (tant qu'elle n'a aucun mouvement). Les enchères de tontine sont expliquées avec un exemple chiffré.",
+  "notesEn": "You can delete a fund created by mistake (as long as it has no movement). Njangi auctions are explained with a worked example.",
   "message": {
     "id": "20261209-173320",
     "textFr": "Suivez la chaîne WhatsApp de Kola : nouveautés de l'application, conseils pour les trésoriers et réponses à vos questions.",
