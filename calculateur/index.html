@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de tontine · Kola</title>
+<meta name="description" content="Calculez la cagnotte, la durée du cycle et le calendrier des tours de votre tontine ou njangi. Gratuit, sans compte, rien n'est envoyé.">
+<meta property="og:title" content="Calculateur de tontine · Kola">
+<meta property="og:description" content="Cagnotte, calendrier des tours et ce que chacun doit encore après avoir bouffé. Gratuit, sans compte.">
+<meta property="og:image" content="https://kola.harmattan.cm/img/presentation.png">
+<link rel="icon" href="../img/icone.png">
+<link rel="stylesheet" href="../assets.css">
+<style>
+  .hero { padding-bottom: 36px; }
+  .langs { position: absolute; top: 14px; right: 16px; }
+  .langs button { min-width: 44px; min-height: 40px; background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 8px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: #fff; color: var(--kola); border-color: #fff; font-weight: 650; }
+  .langs button:focus-visible, .btn.ghost:focus-visible, .btn.solid:focus-visible { outline: 3px solid #FFD27A; outline-offset: 3px; }
+  header.hero { position: relative; }
+  h1, h2 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .full { grid-column: 1 / -1; }
+  label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .hint { display: block; font-weight: 400; color: var(--muted); font-size: 14px; margin-top: 4px; }
+  input[type=number], input[type=date], select, textarea { width: 100%; font: inherit; font-size: 17px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; }
+  textarea { min-height: 120px; resize: vertical; line-height: 1.45; }
+  input:disabled { opacity: .6; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--kola); outline-offset: 1px; border-color: var(--kola); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+  .check input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--kola); flex: none; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+  .tile { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+  .tile .k { color: var(--muted); font-size: 14px; }
+  .tile .v { font-size: 24px; font-weight: 700; letter-spacing: -.3px; font-variant-numeric: tabular-nums; line-height: 1.25; margin-top: 2px; }
+  .tile .s { color: var(--muted); font-size: 14px; }
+  .tile.main { background: var(--kola); border-color: var(--kola); color: #fff; }
+  .tile.main .k, .tile.main .s { color: rgba(255,255,255,.85); }
+  .table-wrap { overflow-x: auto; margin: 0 -6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; color: var(--muted); font-weight: 600; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  td.turn { color: var(--muted); width: 2.2em; }
+  td.who { font-weight: 600; overflow-wrap: anywhere; }
+  td.when { white-space: nowrap; }
+  .date-sm { display: none; font-weight: 400; color: var(--muted); font-size: 14px; }
+  .owe { color: var(--kola-dark); }
+  .zero { color: var(--leaf); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn.ghost { background: #fff; color: var(--kola); border: 1px solid var(--line); box-shadow: none; font-size: 16px; padding: 11px 18px; cursor: pointer; font: inherit; font-weight: 650; }
+  .btn.solid { cursor: pointer; border: 0; font: inherit; font-weight: 650; font-size: 16px; padding: 11px 18px; box-shadow: none; }
+  .note { background: #FFF6E5; border-color: #F1DDB1; }
+  .note h2 { color: #7A4B00; }
+  .cta { text-align: center; }
+  .cta p { margin: 0 0 14px; }
+  .status { min-height: 1.4em; color: var(--leaf); font-size: 15px; margin-top: 8px; }
+  .error { color: var(--kola-dark); font-size: 15px; margin-top: 6px; }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .tile .v { font-size: 19px; }
+    .hide-sm { display: none; }
+    .date-sm { display: block; }
+  }
+  @media (max-width: 400px) {
+    .tiles { grid-template-columns: 1fr; gap: 10px; }
+    .tile .v { font-size: 22px; }
+  }
+  @media print {
+    .hero, .no-print, footer, .langs { display: none !important; }
+    body { background: #fff; font-size: 13px; }
+    .card, .tile { border: 1px solid #ccc; break-inside: avoid; }
+    .hide-sm { display: table-cell !important; }
+    .date-sm { display: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="langs" role="group" aria-label="Langue · Language">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <img class="icon" src="../img/icone.png" alt="">
+    <h1 data-i="title">Calculateur de tontine</h1>
+    <p data-i="lead">Cagnotte, durée du cycle, calendrier des tours, et ce que chacun doit encore après avoir bouffé. Gratuit, sans compte : rien ne quitte votre téléphone.</p>
+  </header>
+
+  <main>
+    <noscript><p class="card">Ce calculateur a besoin de JavaScript. · This calculator needs JavaScript.</p></noscript>
+
+    <form class="card no-print" id="form" autocomplete="off">
+      <h2 data-i="yourTontine">Votre tontine</h2>
+      <div class="grid">
+        <div>
+          <label for="amount"><span data-i="amount">Cotisation par séance</span> <span class="hint" data-i="amountHint">En FCFA, par membre</span></label>
+          <input id="amount" type="number" inputmode="numeric" min="0" step="500" value="25000">
+        </div>
+        <div>
+          <label for="count"><span data-i="count">Nombre de membres</span> <span class="hint" id="countHint">Ou écrivez les noms plus bas</span></label>
+          <input id="count" type="number" inputmode="numeric" min="2" max="100" value="10">
+        </div>
+        <div>
+          <label for="freq" data-i="freq">Séances</label>
+          <select id="freq">
+            <option value="w1" data-i="w1">Chaque semaine</option>
+            <option value="w2" data-i="w2">Toutes les deux semaines</option>
+            <option value="m1" selected data-i="m1">Chaque mois</option>
+          </select>
+        </div>
+        <div>
+          <label for="start" data-i="start">Première séance</label>
+          <input id="start" type="date">
+        </div>
+        <div class="full">
+          <label for="names"><span data-i="names">Noms des membres, dans l'ordre des tours</span> <span class="hint" data-i="namesHint">Facultatif. Un nom par ligne. Quelqu'un a deux mains ? Écrivez son nom deux fois.</span></label>
+          <textarea id="names" spellcheck="false" placeholder="Maman Brigitte&#10;Tonton Paul&#10;Aïcha&#10;…"></textarea>
+          <div class="actions" style="margin-top:10px">
+            <button type="button" class="btn ghost" id="shuffle" data-i="shuffle">🎲 Tirage au sort de l'ordre</button>
+          </div>
+          <div class="status" id="shuffleStatus" aria-live="polite"></div>
+        </div>
+        <div>
+          <label for="extra"><span data-i="extra">Autre versement par séance</span> <span class="hint" data-i="extraHint">Caisse, secours, fonds… en FCFA, par membre. 0 s'il n'y en a pas.</span></label>
+          <input id="extra" type="number" inputmode="numeric" min="0" step="100" value="0">
+        </div>
+        <div>
+          <label class="check" for="selfPays"><input id="selfPays" type="checkbox" checked> <span data-i="selfPays">Le bénéficiaire cotise aussi le jour où il bouffe</span></label>
+        </div>
+      </div>
+    </form>
+
+    <section id="results">
+      <div class="tiles">
+        <div class="tile main"><div class="k" data-i="tPot">Chaque bénéficiaire reçoit</div><div class="v" id="vPot">–</div><div class="s" id="sPot"></div></div>
+        <div class="tile"><div class="k" data-i="tLength">Durée du cycle</div><div class="v" id="vLength">–</div><div class="s" id="sLength"></div></div>
+        <div class="tile"><div class="k" data-i="tSession">Chacun verse par séance</div><div class="v" id="vSession">–</div><div class="s" id="sSession"></div></div>
+        <div class="tile"><div class="k" data-i="tTotal">Chacun verse sur le cycle</div><div class="v" id="vTotal">–</div><div class="s" id="sTotal"></div></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i="calendar">Calendrier des tours</h2>
+        <p class="muted" data-i="calendarHint">« Doit encore » : ce que le bénéficiaire doit toujours verser après avoir reçu sa cagnotte. C'est l'argent que le groupe lui confie.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>#</th><th class="hide-sm" data-i="cWhen">Séance</th><th data-i="cWho">Bénéficiaire</th>
+              <th class="n hide-sm" data-i="cPaid">A versé</th><th class="n" data-i="cOwes">Doit encore</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="actions no-print">
+          <button type="button" class="btn solid" id="share">Partager sur WhatsApp</button>
+          <button type="button" class="btn ghost" id="print" data-i="print">Imprimer</button>
+        </div>
+        <div class="status" id="shareStatus" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card note">
+      <h2 data-i="checkTitle">Le bon réflexe avant d'entrer dans une tontine</h2>
+      <p id="checkText"></p>
+      <p data-i="checkWarn">Si on vous promet de recevoir plus que ce que vous versez, sans intérêts ni enchères expliqués, ce n'est pas une tontine : c'est le schéma des arnaques en ligne, où les premiers sont payés avec l'argent des derniers.</p>
+    </section>
+
+    <section class="card cta no-print">
+      <h2 data-i="ctaTitle">Et à chaque séance ?</h2>
+      <p data-i="ctaText">Kola tient le registre sur le téléphone du trésorier : qui a cotisé, qui doit encore, qui a bouffé, les amendes et les prêts, puis le procès-verbal en PDF à partager sur WhatsApp. Gratuit, sans compte, marche sans internet.</p>
+      <a class="btn solid" href="../telecharger/" data-i="ctaBtn">⬇ Télécharger Kola pour Android</a>
+    </section>
+
+    <p class="muted" style="text-align:center" data-i="privacy">Ce calculateur tourne entièrement dans votre navigateur : les noms et les montants ne sont envoyés nulle part ni gardés.</p>
+  </main>
+
+  <footer class="no-print"><a href="../" data-i="home">Accueil</a> · <a href="../telecharger/" data-i="download">Télécharger</a> · <a href="https://whatsapp.com/channel/0029VbAVOtcDZ4LhEvIoNf45" data-i="channel">Chaîne WhatsApp de Kola</a> · <a href="../confidentialite/">Confidentialité · Privacy</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  var MAX = 100;
+  var T = {
+    fr: {
+      title: "Calculateur de tontine",
+      lead: "Cagnotte, durée du cycle, calendrier des tours, et ce que chacun doit encore après avoir bouffé. Gratuit, sans compte : rien ne quitte votre téléphone.",
+      yourTontine: "Votre tontine", amount: "Cotisation par séance", amountHint: "En FCFA, par membre",
+      count: "Nombre de membres", countHint: "Ou écrivez les noms plus bas", countFromNames: "Compté d'après les noms",
+      freq: "Séances", w1: "Chaque semaine", w2: "Toutes les deux semaines", m1: "Chaque mois", start: "Première séance",
+      names: "Noms des membres, dans l'ordre des tours",
+      namesHint: "Facultatif. Un nom par ligne. Quelqu'un a deux mains ? Écrivez son nom deux fois.",
+      shuffle: "🎲 Tirage au sort de l'ordre",
+      extra: "Autre versement par séance", extraHint: "Caisse, secours, fonds… en FCFA, par membre. 0 s'il n'y en a pas.",
+      selfPays: "Le bénéficiaire cotise aussi le jour où il bouffe",
+      tPot: "Chaque bénéficiaire reçoit", tLength: "Durée du cycle", tSession: "Chacun verse par séance", tTotal: "Chacun verse sur le cycle",
+      calendar: "Calendrier des tours",
+      calendarHint: "« Doit encore » : ce que le bénéficiaire doit toujours verser après avoir reçu sa cagnotte. C'est l'argent que le groupe lui confie.",
+      cWhen: "Séance", cWho: "Bénéficiaire", cPaid: "A versé", cOwes: "Doit encore",
+      share: "Partager sur WhatsApp", copy: "Copier pour WhatsApp", print: "Imprimer",
+      checkTitle: "Le bon réflexe avant d'entrer dans une tontine",
+      checkWarn: "Si on vous promet de recevoir plus que ce que vous versez, sans intérêts ni enchères expliqués, ce n'est pas une tontine : c'est le schéma des arnaques en ligne, où les premiers sont payés avec l'argent des derniers.",
+      ctaTitle: "Et à chaque séance ?",
+      ctaText: "Kola tient le registre sur le téléphone du trésorier : qui a cotisé, qui doit encore, qui a bouffé, les amendes et les prêts, puis le procès-verbal en PDF à partager sur WhatsApp. Gratuit, sans compte, marche sans internet.",
+      ctaBtn: "⬇ Télécharger Kola pour Android",
+      privacy: "Ce calculateur tourne entièrement dans votre navigateur : les noms et les montants ne sont envoyés nulle part ni gardés.",
+      home: "Accueil", download: "Télécharger", channel: "Chaîne WhatsApp de Kola",
+      member: "Membre", sessions: function (n) { return n + (n > 1 ? " séances" : " séance"); },
+      from: function (a, b) { return "du " + a + " au " + b; },
+      members: function (n, c) { return n + " membres × " + c; },
+      membersPaying: function (n, c) { return n + " membres cotisent × " + c; },
+      split: function (c, e) { return c + " de tontine + " + e + " de caisse"; },
+      onlyTontine: "tontine seulement",
+      cash: function (v) { return "Caisse en fin de cycle : " + v; },
+      totalSub: function (v) { return "et reçoit " + v + " à son tour"; },
+      check: function (paid, got) { return "Faites le calcul : chacun verse " + paid + " sur le cycle et reçoit " + got + ". Dans une tontine, on reçoit exactement ce que l'on a versé, seule la date change. Celui qui bouffe en premier reçoit une avance ; celui qui bouffe en dernier a épargné."; },
+      tooMany: "Le calculateur va jusqu'à 100 tours : les suivants ne sont pas comptés.",
+      needTwo: "Il faut au moins 2 membres.",
+      shuffled: function (t) { return "Ordre tiré au sort à " + t + ". Partagez le résultat tout de suite dans le groupe pour que chacun le voie."; },
+      shareHead: "Tontine : calendrier des tours", shareAmount: "Cotisation", sharePot: "Cagnotte par tour",
+      perSession: "par séance", copied: "Calendrier copié : collez-le dans WhatsApp.",
+      shareFoot: "Calculé avec Kola : https://kola.harmattan.cm/calculateur/",
+      locale: "fr-FR"
+    },
+    en: {
+      title: "Njangi calculator",
+      lead: "Pot, cycle length, the turn calendar, and what each member still owes after taking the pot. Free, no account: nothing leaves your phone.",
+      yourTontine: "Your njangi", amount: "Contribution per meeting", amountHint: "In FCFA, per member",
+      count: "Number of members", countHint: "Or type the names below", countFromNames: "Counted from the names",
+      freq: "Meetings", w1: "Every week", w2: "Every two weeks", m1: "Every month", start: "First meeting",
+      names: "Members' names, in turn order",
+      namesHint: "Optional. One name per line. Someone has two hands? Write their name twice.",
+      shuffle: "🎲 Draw the order",
+      extra: "Other payment per meeting", extraHint: "Savings, solidarity, fund… in FCFA, per member. 0 if none.",
+      selfPays: "The beneficiary also contributes on their own turn",
+      tPot: "Each beneficiary receives", tLength: "Cycle length", tSession: "Each pays per meeting", tTotal: "Each pays over the cycle",
+      calendar: "Turn calendar",
+      calendarHint: "“Still owes”: what the beneficiary must still pay after taking the pot. It is the money the group trusts them with.",
+      cWhen: "Meeting", cWho: "Beneficiary", cPaid: "Paid", cOwes: "Still owes",
+      share: "Share on WhatsApp", copy: "Copy for WhatsApp", print: "Print",
+      checkTitle: "Check before you join a njangi",
+      checkWarn: "If someone promises you more than you pay in, with no interest or auction explained, it is not a njangi: it is how online scams work, paying the first with the money of the last.",
+      ctaTitle: "And at every meeting?",
+      ctaText: "Kola keeps the register on the treasurer's phone: who paid, who still owes, who took the pot, fines and loans, then the minutes as a PDF to share on WhatsApp. Free, no account, works offline.",
+      ctaBtn: "⬇ Download Kola for Android",
+      privacy: "This calculator runs entirely in your browser: names and amounts are never sent anywhere or kept.",
+      home: "Home", download: "Download", channel: "Kola WhatsApp channel",
+      member: "Member", sessions: function (n) { return n + (n > 1 ? " meetings" : " meeting"); },
+      from: function (a, b) { return a + " to " + b; },
+      members: function (n, c) { return n + " members × " + c; },
+      membersPaying: function (n, c) { return n + " members pay × " + c; },
+      split: function (c, e) { return c + " njangi + " + e + " fund"; },
+      onlyTontine: "njangi only",
+      cash: function (v) { return "Fund at the end of the cycle: " + v; },
+      totalSub: function (v) { return "and receives " + v + " on their turn"; },
+      check: function (paid, got) { return "Do the sum: each member pays " + paid + " over the cycle and receives " + got + ". In a njangi you get back exactly what you paid in; only the date changes. The first to take the pot gets an advance; the last has saved."; },
+      tooMany: "The calculator goes up to 100 turns: the rest are not counted.",
+      needTwo: "You need at least 2 members.",
+      shuffled: function (t) { return "Order drawn at " + t + ". Share the result in the group right away so everyone sees it."; },
+      shareHead: "Njangi: turn calendar", shareAmount: "Contribution", sharePot: "Pot per turn",
+      perSession: "per meeting", copied: "Calendar copied: paste it in WhatsApp.",
+      shareFoot: "Calculated with Kola: https://kola.harmattan.cm/calculateur/",
+      locale: "en-GB"
+    }
+  };
+
+  var lang = /^en\b/i.test(navigator.language || "") ? "en" : "fr";
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    amount: $("amount"), count: $("count"), freq: $("freq"), start: $("start"), names: $("names"),
+    extra: $("extra"), selfPays: $("selfPays"), rows: $("rows")
+  };
+  var plan = null;
+  var canShare = !!navigator.share && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+
+  function t(k) { return T[lang][k]; }
+  function int(el) { var v = Math.floor(Number(el.value)); return isFinite(v) && v > 0 ? v : 0; }
+  function money(n) { return new Intl.NumberFormat("fr-FR").format(n) + " FCFA"; }
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function parseDay(s) { var p = (s || "").split("-"); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : new Date(); }
+  function fmt(d, long) {
+    return new Intl.DateTimeFormat(t("locale"), long
+      ? { weekday: "short", day: "numeric", month: "short", year: "numeric" }
+      : { day: "numeric", month: "short", year: "numeric" }).format(d);
+  }
+  function dateOf(start, freq, i) {
+    if (freq === "m1") {
+      var y = start.getFullYear(), m = start.getMonth() + i;
+      var last = new Date(y, m + 1, 0).getDate();
+      return new Date(y, m, Math.min(start.getDate(), last));
+    }
+    var d = new Date(start); d.setDate(d.getDate() + i * (freq === "w2" ? 14 : 7)); return d;
+  }
+  function nameList() {
+    return els.names.value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function compute() {
+    var names = nameList();
+    var warn = "";
+    if (names.length > MAX) { names = names.slice(0, MAX); warn = t("tooMany"); }
+    if (!names.length && int(els.count) > MAX) warn = t("tooMany");
+    var n = names.length ? names.length : Math.min(int(els.count), MAX);
+    els.count.disabled = names.length > 0;
+    $("countHint").textContent = t(names.length ? "countFromNames" : "countHint");
+    if (names.length) els.count.value = names.length;
+    if (n < 2) return { error: t("needTwo") };
+    var c = int(els.amount), e = int(els.extra), self = els.selfPays.checked, freq = els.freq.value;
+    var start = parseDay(els.start.value);
+    var payers = self ? n : n - 1;
+    var pot = payers * c;
+    var rows = [];
+    for (var i = 0; i < n; i++) {
+      var k = i + 1;
+      rows.push({
+        k: k, date: dateOf(start, freq, i), who: names[i] || (t("member") + " " + k),
+        paid: (self ? k : k - 1) * c, owes: (n - k) * c
+      });
+    }
+    return { n: n, c: c, e: e, self: self, payers: payers, pot: pot, rows: rows, total: payers * c,
+             perSession: c + e, cash: n * e * n, freq: freq, warn: warn };
+  }
+
+  function render() {
+    plan = compute();
+    var tb = els.rows; tb.textContent = "";
+    if (plan.error) {
+      ["vPot", "vLength", "vSession", "vTotal"].forEach(function (id) { $(id).textContent = "–"; });
+      ["sPot", "sLength", "sSession", "sTotal"].forEach(function (id) { $(id).textContent = ""; });
+      var tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 5; td.className = "error"; td.textContent = plan.error;
+      $("checkText").textContent = "";
+      return;
+    }
+    var p = plan, first = p.rows[0].date, last = p.rows[p.n - 1].date;
+    $("vPot").textContent = money(p.pot);
+    $("sPot").textContent = (p.self ? t("members") : t("membersPaying"))(p.payers, money(p.c));
+    $("vLength").textContent = t("sessions")(p.n);
+    $("sLength").textContent = t("from")(fmt(first), fmt(last));
+    $("vSession").textContent = money(p.perSession);
+    $("sSession").textContent = p.e ? t("split")(money(p.c), money(p.e)) : t("onlyTontine");
+    $("vTotal").textContent = money(p.total + p.e * p.n);
+    $("sTotal").textContent = p.e ? t("cash")(money(p.cash)) : t("totalSub")(money(p.pot));
+    p.rows.forEach(function (r) {
+      var tr = tb.insertRow();
+      var cells = [
+        [String(r.k), "turn"], [fmt(r.date, true), "when hide-sm"], [r.who, "who"],
+        [money(r.paid), "n hide-sm"], [money(r.owes), "n " + (r.owes ? "owe" : "zero")]
+      ];
+      cells.forEach(function (x) { var td = tr.insertCell(); td.textContent = x[0]; td.className = x[1]; });
+      var sm = document.createElement("span"); sm.className = "date-sm"; sm.textContent = fmt(r.date, true);
+      tr.cells[2].appendChild(sm);
+    });
+    if (p.warn) {
+      var w = tb.insertRow(), wc = w.insertCell(); wc.colSpan = 5; wc.className = "error"; wc.textContent = p.warn;
+    }
+    $("checkText").textContent = t("check")(money(p.total), money(p.pot));
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.title = t("title") + " · Kola";
+    document.querySelectorAll("[data-i]").forEach(function (el) {
+      var v = T[lang][el.getAttribute("data-i")]; if (typeof v === "string") el.textContent = v;
+    });
+    document.querySelectorAll(".langs button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+    });
+    $("share").textContent = t(canShare ? "share" : "copy");
+    $("shuffleStatus").textContent = ""; $("shareStatus").textContent = "";
+    render();
+  }
+
+  function shareText() {
+    var p = plan, freqLabel = t(p.freq);
+    var lines = ["*" + t("shareHead") + "*",
+      t("shareAmount") + " : " + money(p.c) + " " + t("perSession") + " (" + freqLabel.toLowerCase() + ")",
+      t("sharePot") + " : " + money(p.pot), ""];
+    p.rows.forEach(function (r) { lines.push(r.k + ". " + fmt(r.date, true) + " : " + r.who); });
+    lines.push("", t("shareFoot"));
+    return lines.join("\n");
+  }
+
+  function secureIndex(max) {
+    var a = new Uint32Array(1), lim = Math.floor(4294967296 / max) * max;
+    do { crypto.getRandomValues(a); } while (a[0] >= lim);
+    return a[0] % max;
+  }
+
+  $("shuffle").addEventListener("click", function () {
+    var list = nameList();
+    if (list.length < 2) {
+      var n = Math.min(int(els.count), MAX);
+      list = []; for (var i = 1; i <= n; i++) list.push(t("member") + " " + i);
+    }
+    for (var j = list.length - 1; j > 0; j--) { var r = secureIndex(j + 1), tmp = list[j]; list[j] = list[r]; list[r] = tmp; }
+    els.names.value = list.join("\n");
+    var now = new Date();
+    $("shuffleStatus").textContent = t("shuffled")(now.toLocaleTimeString(t("locale"), { hour: "2-digit", minute: "2-digit" }));
+    render();
+  });
+
+  $("share").addEventListener("click", function () {
+    if (!plan || plan.error) return;
+    var text = shareText();
+    if (canShare) {
+      navigator.share({ text: text }).catch(function () {});
+      return;
+    }
+    var done = function () { $("shareStatus").textContent = t("copied"); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
+  }
+  $("print").addEventListener("click", function () { window.print(); });
+
+  document.querySelectorAll(".langs button").forEach(function (b) {
+    b.addEventListener("click", function () { lang = b.getAttribute("data-lang"); applyLang(); });
+  });
+  ["input", "change"].forEach(function (ev) { $("form").addEventListener(ev, render); });
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); });
+
+  els.start.value = iso(new Date());
+  applyLang();
+})();
+</script>
+</body>
+</html>
