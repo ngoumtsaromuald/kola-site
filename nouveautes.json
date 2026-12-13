@@ -1,5 +1,12 @@
 [
   {
+    "versionName": "1.2.0",
+    "versionCode": 9,
+    "date": "2026-12-13",
+    "notesFr": "Kola fait peau neuve : nouvelles lettres, nouveaux boutons, et des gestes (glissez une ligne pour marquer un membre présent ou un versement payé). Kola peut vous rappeler la séance la veille à 19 h et le matin même, sans rien envoyer. Une nouvelle réunion est guidée pas à pas, et le texte reste lisible même en très grande taille.",
+    "notesEn": "Kola has a new look: new lettering, new buttons, and gestures (swipe a row to mark a member present or a payment made). Kola can remind you of the meeting the day before at 7 pm and that morning, without sending anything. A new group is guided step by step, and text stays readable even at very large sizes."
+  },
+  {
     "versionName": "1.1.6",
     "versionCode": 8,
     "date": "2026-12-11",

@@ -1,10 +1,10 @@
 {
-  "versionCode": 8,
-  "versionName": "1.1.6",
+  "versionCode": 9,
+  "versionName": "1.2.0",
   "minimum": 0,
   "url": "https://kola.harmattan.cm/telecharger/",
-  "notesFr": "Nouveau : Plus › Nouveautés. Retrouvez ce qui a changé à chaque version de Kola, même sans réseau, et la prochaine version dès qu'elle sort.",
-  "notesEn": "New: More › What's new. See what changed in each version of Kola, even offline, and the next version as soon as it is out.",
+  "notesFr": "Kola fait peau neuve : nouvelles lettres, nouveaux boutons, et des gestes (glissez une ligne pour marquer un membre présent ou un versement payé). Kola peut vous rappeler la séance la veille à 19 h et le matin même, sans rien envoyer. Une nouvelle réunion est guidée pas à pas, et le texte reste lisible même en très grande taille.",
+  "notesEn": "Kola has a new look: new lettering, new buttons, and gestures (swipe a row to mark a member present or a payment made). Kola can remind you of the meeting the day before at 7 pm and that morning, without sending anything. A new group is guided step by step, and text stays readable even at very large sizes.",
   "message": {
     "id": "20261209-173320",
     "textFr": "Suivez la chaîne WhatsApp de Kola : nouveautés de l'application, conseils pour les trésoriers et réponses à vos questions.",
