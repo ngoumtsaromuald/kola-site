@@ -1,10 +1,10 @@
 {
-  "versionCode": 12,
-  "versionName": "1.4.0",
+  "versionCode": 13,
+  "versionName": "1.5.0",
   "minimum": 0,
   "url": "https://kola.harmattan.cm/telecharger/",
-  "notesFr": "Chaque rubrique bouffée à la séance a maintenant ses règles (Caisse › Modifier) : qui peut la bouffer (présents, retardataires, tout le monde), moitié de chance au retardataire, avoir versé ce jour-là, une fois par tour, versée par tous ou seulement par ceux qui sont là, tirage entre les 2 à 5 premiers arrivés. Kola montre qui est écarté et pourquoi, et le PV dit parmi qui le bénéficiaire a été tiré. À la tontine, les absents sortent du tirage, sauf si la réunion les inclut.",
-  "notesEn": "Each fund taken at the meeting now has its own rules (Funds › Edit): who can take it (present, late, everyone), half a chance if late, must have paid that day, once per round, paid by every member or only by those who attend, draw among the first 2 to 5 to arrive. Kola shows who is left out and why, and the minutes say among whom the beneficiary was drawn. At the tontine, absent members are out of the draw unless the group includes them.",
+  "notesFr": "Créer une réunion dit enfin comment chaque caisse marche : pour chaque caisse, Kola demande « Que devient l'argent ? » (il tourne, il est bouffé le jour même, il reste à chacun, il reste à la réunion). Dès la création, vous ajoutez votre présence ou autre rubrique, vous choisissez ordre fixé, tirage ou enchères pour la tontine, et le nombre de noms de chacun. L'épargne et le secours deviennent facultatifs. Deux tontines (petite et grosse) marchent chacune avec son cycle. Le PV montre toutes les caisses, même au-delà de quatre. Nouveau : une amende pour l'absence excusée, si votre règlement en prévoit une.",
+  "notesEn": "Creating a group now says how each fund works: for each fund, Kola asks “What happens to the money?” (it rotates, it is taken the same day, it stays each member's, it stays with the group). From the start, you add your attendance pot or other fund, pick fixed order, draw or auction for the njangi, and how many shares each member has. Savings and solidarity become optional. Two njangis (small and big) each run with their own cycle. The minutes show every fund, even beyond four. New: a fine for excused absence, if your rules have one.",
   "message": {
     "id": "20261209-173320",
     "textFr": "Suivez la chaîne WhatsApp de Kola : nouveautés de l'application, conseils pour les trésoriers et réponses à vos questions.",

@@ -1,5 +1,12 @@
 [
   {
+    "versionName": "1.5.0",
+    "versionCode": 13,
+    "date": "2026-12-15",
+    "notesFr": "Créer une réunion dit enfin comment chaque caisse marche : pour chaque caisse, Kola demande « Que devient l'argent ? » (il tourne, il est bouffé le jour même, il reste à chacun, il reste à la réunion). Dès la création, vous ajoutez votre présence ou autre rubrique, vous choisissez ordre fixé, tirage ou enchères pour la tontine, et le nombre de noms de chacun. L'épargne et le secours deviennent facultatifs. Deux tontines (petite et grosse) marchent chacune avec son cycle. Le PV montre toutes les caisses, même au-delà de quatre. Nouveau : une amende pour l'absence excusée, si votre règlement en prévoit une.",
+    "notesEn": "Creating a group now says how each fund works: for each fund, Kola asks “What happens to the money?” (it rotates, it is taken the same day, it stays each member's, it stays with the group). From the start, you add your attendance pot or other fund, pick fixed order, draw or auction for the njangi, and how many shares each member has. Savings and solidarity become optional. Two njangis (small and big) each run with their own cycle. The minutes show every fund, even beyond four. New: a fine for excused absence, if your rules have one."
+  },
+  {
     "versionName": "1.4.0",
     "versionCode": 12,
     "date": "2026-12-15",
