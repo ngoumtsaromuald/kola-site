@@ -1,5 +1,12 @@
 [
   {
+    "versionName": "1.3.0",
+    "versionCode": 10,
+    "date": "2026-12-15",
+    "notesFr": "Une réunion peut avoir plusieurs bénéficiaires par séance : en plus de la tontine, une rubrique comme la présence peut être bouffée le jour même. Activez « Bouffée à chaque séance » sur la caisse ; à l'étape Bénéficiaire, choisissez le membre ou tirez au sort parmi ceux que vous cochez (par exemple les premiers arrivés). La remise figure dans le procès-verbal.",
+    "notesEn": "A group can have several beneficiaries per meeting: besides the njangi, a contribution such as attendance can be taken the same day. Turn on “Taken by one member each meeting” on the fund; at the Beneficiary step, choose the member or draw among those you tick (for example the first to arrive). The handover appears in the minutes."
+  },
+  {
     "versionName": "1.2.0",
     "versionCode": 9,
     "date": "2026-12-13",
