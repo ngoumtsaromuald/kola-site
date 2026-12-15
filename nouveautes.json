@@ -1,5 +1,12 @@
 [
   {
+    "versionName": "1.4.0",
+    "versionCode": 12,
+    "date": "2026-12-15",
+    "notesFr": "Chaque rubrique bouffée à la séance a maintenant ses règles (Caisse › Modifier) : qui peut la bouffer (présents, retardataires, tout le monde), moitié de chance au retardataire, avoir versé ce jour-là, une fois par tour, versée par tous ou seulement par ceux qui sont là, tirage entre les 2 à 5 premiers arrivés. Kola montre qui est écarté et pourquoi, et le PV dit parmi qui le bénéficiaire a été tiré. À la tontine, les absents sortent du tirage, sauf si la réunion les inclut.",
+    "notesEn": "Each fund taken at the meeting now has its own rules (Funds › Edit): who can take it (present, late, everyone), half a chance if late, must have paid that day, once per round, paid by every member or only by those who attend, draw among the first 2 to 5 to arrive. Kola shows who is left out and why, and the minutes say among whom the beneficiary was drawn. At the tontine, absent members are out of the draw unless the group includes them."
+  },
+  {
     "versionName": "1.3.1",
     "versionCode": 11,
     "date": "2026-12-15",
