@@ -1,5 +1,12 @@
 [
   {
+    "versionName": "1.3.1",
+    "versionCode": 11,
+    "date": "2026-12-15",
+    "notesFr": "Procès-verbal plus clair : la date et le lieu de la séance se lisent avec le titre, et un trait les sépare des présences. Même chose sur le relevé d'un membre.",
+    "notesEn": "Clearer minutes: the meeting's date and place read with the title, and a line separates them from attendance. Same on a member's statement."
+  },
+  {
     "versionName": "1.3.0",
     "versionCode": 10,
     "date": "2026-12-15",
