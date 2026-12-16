@@ -1,10 +1,10 @@
 {
-  "versionCode": 15,
-  "versionName": "1.6.1",
+  "versionCode": 16,
+  "versionName": "1.6.2",
   "minimum": 0,
   "url": "https://kola.harmattan.cm/telecharger/",
-  "notesFr": "Les amendes ont maintenant leur propre place : Plus › Amendes rassemble le barème, la pénalité de cotisation, la majoration et la caisse qui reçoit les amendes payées. Le règlement intérieur garde les prêts et les enchères.",
-  "notesEn": "Fines now have their own place: More › Fines holds the schedule, the contribution penalty, the increase and the fund that receives paid fines. House rules keep loans and bids.",
+  "notesFr": "Kola vous prévient maintenant par une notification du téléphone quand une nouvelle version sort, une seule fois par version : touchez-la pour ouvrir la page de téléchargement. Et la carte « Nouvelle version » de l'accueil apparaît dès que vous revenez dans Kola, plus besoin de fermer complètement l'application.",
+  "notesEn": "Kola now tells you with a phone notification when a new version is out, once per version: tap it to open the download page. And the \"New version\" card on the home screen shows as soon as you come back to Kola, no need to fully close the app anymore.",
   "message": {
     "id": "20261209-173320",
     "textFr": "Suivez la chaîne WhatsApp de Kola : nouveautés de l'application, conseils pour les trésoriers et réponses à vos questions.",
