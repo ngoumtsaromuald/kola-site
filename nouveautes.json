@@ -1,5 +1,12 @@
 [
   {
+    "versionName": "1.6.0",
+    "versionCode": 14,
+    "date": "2026-12-16",
+    "notesFr": "Les amendes suivent enfin votre règlement : un barème (retard, absence, cotisation non versée…), une pénalité quand la cotisation manque, une case par amende à la clôture pour en lever une, une amende réduite ou payée en partie, et une majoration si elle reste impayée (désactivée par défaut). Le PV et le relevé montrent chaque amende par son nom. Nouveau aussi : les séances de rattrapage. Une séance ouverte à une date passée vous fait noter qui a bouffé ce jour-là au lieu de tirer au sort, compte les membres dès cette date et vous prévient si des séances plus récentes sont déjà saisies.",
+    "notesEn": "Fines now follow your rules: a fine schedule (late, absent, unpaid contribution…), a penalty when a contribution is missing, a box per fine at closing to waive one, a fine reduced or paid in parts, and an increase if it stays unpaid (off by default). The minutes and statements name each fine. Also new: catch-up meetings. A meeting opened on a past date has you record who took the pot that day instead of drawing, counts members from that date and warns you when newer meetings are already entered."
+  },
+  {
     "versionName": "1.5.0",
     "versionCode": 13,
     "date": "2026-12-15",

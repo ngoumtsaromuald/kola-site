@@ -1,10 +1,10 @@
 {
-  "versionCode": 13,
-  "versionName": "1.5.0",
+  "versionCode": 14,
+  "versionName": "1.6.0",
   "minimum": 0,
   "url": "https://kola.harmattan.cm/telecharger/",
-  "notesFr": "Créer une réunion dit enfin comment chaque caisse marche : pour chaque caisse, Kola demande « Que devient l'argent ? » (il tourne, il est bouffé le jour même, il reste à chacun, il reste à la réunion). Dès la création, vous ajoutez votre présence ou autre rubrique, vous choisissez ordre fixé, tirage ou enchères pour la tontine, et le nombre de noms de chacun. L'épargne et le secours deviennent facultatifs. Deux tontines (petite et grosse) marchent chacune avec son cycle. Le PV montre toutes les caisses, même au-delà de quatre. Nouveau : une amende pour l'absence excusée, si votre règlement en prévoit une.",
-  "notesEn": "Creating a group now says how each fund works: for each fund, Kola asks “What happens to the money?” (it rotates, it is taken the same day, it stays each member's, it stays with the group). From the start, you add your attendance pot or other fund, pick fixed order, draw or auction for the njangi, and how many shares each member has. Savings and solidarity become optional. Two njangis (small and big) each run with their own cycle. The minutes show every fund, even beyond four. New: a fine for excused absence, if your rules have one.",
+  "notesFr": "Les amendes suivent enfin votre règlement : un barème (retard, absence, cotisation non versée…), une pénalité quand la cotisation manque, une case par amende à la clôture pour en lever une, une amende réduite ou payée en partie, et une majoration si elle reste impayée (désactivée par défaut). Le PV et le relevé montrent chaque amende par son nom. Nouveau aussi : les séances de rattrapage. Une séance ouverte à une date passée vous fait noter qui a bouffé ce jour-là au lieu de tirer au sort, compte les membres dès cette date et vous prévient si des séances plus récentes sont déjà saisies.",
+  "notesEn": "Fines now follow your rules: a fine schedule (late, absent, unpaid contribution…), a penalty when a contribution is missing, a box per fine at closing to waive one, a fine reduced or paid in parts, and an increase if it stays unpaid (off by default). The minutes and statements name each fine. Also new: catch-up meetings. A meeting opened on a past date has you record who took the pot that day instead of drawing, counts members from that date and warns you when newer meetings are already entered.",
   "message": {
     "id": "20261209-173320",
     "textFr": "Suivez la chaîne WhatsApp de Kola : nouveautés de l'application, conseils pour les trésoriers et réponses à vos questions.",
